@@ -14,26 +14,26 @@
             --secondary-color: #6B92F2;
             --light-color: #F5F7FA;
             --dark-color: #333;
-            --card-shadow: 0 4 12像素 (0, 0, 0, 0.08);
-            --card-hover-shadow: 0 8像素 20像素 rgba(0, 0, 0, 0.12);
+            --card-shadow: 0 4px 12px rgba(0, 0, 0, 0.08);
+            --card-hover-shadow: 0 8px 20px rgba(0, 0, 0, 0.12);
         }
         body {
-            背景颜色: 变量(--浅色);
-            颜色: 变量(--深色);
-            最小高度: 100视口高度;
+            background-color: var(--light-color);
+            color: var(--dark-color);
+            min-height: 100vh;
         }
         /* 头部样式（渐变+阴影） */
         .header {
-            背景: 线性渐变135度, 变量(--主色调), 变量(--次色调));
-            颜色: 白色;
-            内边距: 30像素 0;
-            box-shadow: 0 4像素 10像素 rgba(22, 93, 255, 0.2);
-            底部边距: 40像素;
-            位置: 相对;
+            background: linear-gradient(135deg, var(--primary-color), var(--secondary-color));
+            color: white;
+            padding: 30px 0;
+            box-shadow: 0 4px 10px rgba(22, 93, 255, 0.2);
+            margin-bottom: 40px;
+            position: relative;
         }
         .header h2 {
             font-weight: 700;
-            margin-bottom: 10像素;
+            margin-bottom: 10px;
         }
         .header p {
             opacity: 0.9;
@@ -237,17 +237,17 @@
                 "id": 1,
                 "name": "运营1部常用工具",
                 "tools": [
-                     {
-                        "tag": "剪映VIP版",
-                        "name": "剪映VIP版",
-                        "desc": "直接下载安装使用即可，切记不要升级！不要升级！不要升级！！",
-                        "url": “https://pan.baidu.com/s/144akBFtr74CEdhVZUeLICA?pwd=dxzx”
-                    },
                     {
                         "tag": "Ai配音工具",
                         "name": "Ai配音工具",
                         "desc": "里面有对应的日语配音的声音，市面上主流的音色都有。其它声音也很奈斯，反正我们用起来是很香的。",
                         "url": "https://ttsmaker.cn/"
+                    },
+                     {
+                        "tag": "剪映VIP版本",
+                        "name": "剪映VIP版本",
+                        "desc": "直接下载使用即可，切记不要升级！不要升级！不要升级！",
+                        "url": "https://pan.baidu.com/s/1aXDvPbCUYIb0nCOMO5K0zA?pwd=zvrr"
                     },
                     {
                         "tag": "自动抠图工具",
@@ -258,26 +258,26 @@
                    {
                         "tag": "易剪辑",
                         "name": "易剪辑",
-                        "desc": “AI对话剪辑|聚合工具箱|视频综合处理|万能资源嗅探（用于下载各大平台的无水印视频）|AI视频转图文笔记|拆分镜头&混剪官网地址：https://www.xinmei7.com/提供免费试用 后期若能提升效率，请联系组长开通会员”,
+                        "desc": "Ai对话剪辑|聚合工具箱|视频综合处理|万能资源嗅探（用于下载各大平台的无水印视频）|Ai视频转图文笔记|拆分镜&混剪官网地址：https://www.xinmei7.com/有免费的试用  后期如果能够提高效率，联系组长开会员",
                         "url": "https://pan.baidu.com/s/1jmFPAChqalkREMpfwqvGiA?pwd=7hyf"
                     },
                    {
                         "tag": "敏感词检测工具",
-                        “name”: 敏感词检测工具,
+                        "name": "敏感词检测工具",
                         "desc": "新广告法违禁词检测，小红书、微信、短视频文案都可以过一遍。降低被干的概率（虽然广告有点多，但免登录，挺好用的）",
                         "url": "https://stool.chinaz.com/vabkeywords/"
                     },
                    {
-                        "标签": "3000万素材图标",
-                        "名称": "3000万素材图标",
-                        “描述”: 免费，无需开通会员，可自定义颜色，可下载透明PNG格式，这个真的太香了。,
+                        "tag": "3000万素材图标",
+                        "name": "3000万素材图标",
+                        "desc": "免费不需要开会员，可自定义颜色，可下载透明PNG格式，这个是真的香。",
                         "url": "https://www.iconfont.cn/"
                     },
                    {
                         "tag": "3500单词生成模板",
                         "name": "3500单词生成模板",
-                        “desc”: 可自动生成小红书所需单词模板。系统默认密码：888888 1. 首先下载百度云盘的单词原始文件表格，放到桌面。下载地址：https://pan.baidu.com/s/1OJhOvn-DiWrHEt9O8p9xEQ?pwd=s1kn 2.将文件导入网页 3.然后里面所有的排版元素都可以自己根据情况修改，具体的操作自己研究一下",
-“url”": "https://xiaogang601.github.io/xiaogang01/danci.html"
+                        "desc": "可以自动生成小红书需要的单词模板。 系统默认密码：888888  1. 首先下载百度云盘的单词原始文件表格，放到桌面。下载地址：https://pan.baidu.com/s/1OJhOvn-DiWrHEt9O8p9xEQ?pwd=s1kn  2.把文件导入到网页 3.然后里面所有的排版元素都可以自己根据情况修改，具体的操作自己研究一下",
+                        "url": "https://xiaogang601.github.io/xiaogang01/danci.html"
                     }
                 ]
             },
@@ -415,5 +415,4 @@
         }
     </script>
 </body>
-
 </html>
