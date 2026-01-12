@@ -1,0 +1,412 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>运营工具管理系统 | 日语业务专用</title>
+    <!-- 引入样式和图标 -->
+    <link href="https://cdn.bootcdn.net/ajax/libs/twitter-bootstrap/5.3.0/css/bootstrap.min.css" rel="stylesheet">
+    <link href="https://cdn.bootcdn.net/ajax/libs/font-awesome/6.4.0/css/all.min.css" rel="stylesheet">
+    <style>
+        /* 全局样式 */
+        :root {
+            --primary-color: #165DFF;
+            --secondary-color: #6B92F2;
+            --light-color: #F5F7FA;
+            --dark-color: #333;
+            --card-shadow: 0 4px 12px rgba(0, 0, 0, 0.08);
+            --card-hover-shadow: 0 8px 20px rgba(0, 0, 0, 0.12);
+        }
+        body {
+            background-color: var(--light-color);
+            color: var(--dark-color);
+            min-height: 100vh;
+        }
+        /* 头部样式（渐变+阴影） */
+        .header {
+            background: linear-gradient(135deg, var(--primary-color), var(--secondary-color));
+            color: white;
+            padding: 30px 0;
+            box-shadow: 0 4px 10px rgba(22, 93, 255, 0.2);
+            margin-bottom: 40px;
+            position: relative;
+        }
+        .header h2 {
+            font-weight: 700;
+            margin-bottom: 10px;
+        }
+        .header p {
+            opacity: 0.9;
+            margin: 0;
+        }
+        /* 搜索框样式 */
+        .search-box {
+            max-width: 600px;
+            margin: 0 auto 30px;
+            position: relative;
+        }
+        .search-box input {
+            height: 50px;
+            border-radius: 25px;
+            padding-left: 45px;
+            padding-right: 20px;
+            border: 1px solid #e0e0e0;
+            box-shadow: var(--card-shadow);
+            transition: all 0.3s;
+        }
+        .search-box input:focus {
+            box-shadow: var(--card-hover-shadow);
+            border-color: var(--primary-color);
+            outline: none;
+        }
+        .search-box i {
+            position: absolute;
+            left: 20px;
+            top: 50%;
+            transform: translateY(-50%);
+            color: #999;
+            font-size: 18px;
+        }
+        /* 分类标题样式 */
+        .category-title {
+            font-size: 18px;
+            font-weight: 600;
+            margin: 20px 0 15px;
+            color: var(--primary-color);
+            display: flex;
+            align-items: center;
+            cursor: pointer;
+        }
+        .category-title i {
+            margin-right: 8px;
+            transition: transform 0.3s;
+        }
+        .category-title.collapsed i {
+            transform: rotate(-90deg);
+        }
+        /* 工具卡片样式（美化+hover动效） */
+        .tool-card {
+            border: none;
+            border-radius: 12px;
+            box-shadow: var(--card-shadow);
+            transition: all 0.3s ease;
+            overflow: hidden;
+            height: 100%;
+        }
+        .tool-card:hover {
+            transform: translateY(-5px);
+            box-shadow: var(--card-hover-shadow);
+        }
+        .tool-card .card-body {
+            padding: 20px;
+        }
+        .tool-card .card-title {
+            font-weight: 600;
+            color: var(--dark-color);
+            margin-bottom: 10px;
+        }
+        .tool-card .card-text {
+            color: #666;
+            font-size: 14px;
+            margin-bottom: 15px;
+            line-height: 1.5;
+        }
+        /* 工具标签样式 */
+        .tool-tag {
+            display: inline-block;
+            padding: 3px 8px;
+            background-color: rgba(22, 93, 255, 0.1);
+            color: var(--primary-color);
+            border-radius: 4px;
+            font-size: 12px;
+            margin-bottom: 10px;
+        }
+        /* 按钮样式 */
+        .btn-primary {
+            background-color: var(--primary-color);
+            border: none;
+            border-radius: 6px;
+            padding: 8px 16px;
+            transition: all 0.3s;
+        }
+        .btn-primary:hover {
+            background-color: #0E4BD8;
+            transform: scale(1.05);
+        }
+        /* 回到顶部按钮 */
+        .back-to-top {
+            position: fixed;
+            bottom: 30px;
+            right: 30px;
+            width: 45px;
+            height: 45px;
+            background-color: var(--primary-color);
+            color: white;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            box-shadow: var(--card-shadow);
+            cursor: pointer;
+            opacity: 0;
+            transition: opacity 0.3s;
+            z-index: 999;
+        }
+        .back-to-top.show {
+            opacity: 1;
+        }
+        /* 说明弹窗样式 */
+        .modal-content {
+            border-radius: 12px;
+            border: none;
+            box-shadow: 0 8px 24px rgba(0, 0, 0, 0.15);
+        }
+        .modal-header {
+            background-color: var(--light-color);
+            border-bottom: none;
+            padding: 20px 20px 10px;
+        }
+        .modal-title {
+            font-weight: 600;
+            color: var(--primary-color);
+        }
+        .modal-body {
+            padding: 10px 20px 20px;
+            font-size: 14px;
+            color: #666;
+        }
+    </style>
+</head>
+<body>
+    <!-- 页面头部 -->
+    <div class="header text-center">
+        <div class="container">
+            <h2>运营团队工具库 | 日语业务专属</h2>
+            <p>按分类查找/搜索工具，点击「打开工具」即可使用 </p>
+            <!-- 使用说明按钮 -->
+          
+        </div>
+    </div>
+
+    <!-- 搜索框 -->
+    <div class="container">
+        <div class="search-box">
+            <i class="fas fa-search"></i>
+            <input type="text" class="form-control" id="toolSearch" placeholder="搜索工具名称/描述/标签...">
+        </div>
+
+        <!-- 工具分类容器 -->
+        <div id="toolCategories"></div>
+    </div>
+
+    <!-- 回到顶部按钮 -->
+    <div class="back-to-top" id="backToTop" onclick="scrollToTop()">
+        <i class="fas fa-arrow-up"></i>
+    </div>
+
+    <!-- 使用说明弹窗 -->
+    <div class="modal fade" id="helpModal" tabindex="-1" aria-labelledby="helpModalLabel" aria-hidden="true">
+        <div class="modal-dialog modal-dialog-centered">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h5 class="modal-title" id="helpModalLabel">工具库使用说明</h5>
+                    <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+                </div>
+                <div class="modal-body">
+                    <ul style="padding-left: 20px; margin: 0;">
+                        <li><strong>搜索工具</strong>：在顶部搜索框输入关键词，可快速筛选工具；</li>
+                        <li><strong>分类折叠</strong>：点击分类标题可展开/收起对应板块的工具；</li>
+                        <li><strong>打开工具</strong>：点击工具卡片内的「打开工具」按钮，跳转至对应工具页面；</li>
+                        <li><strong>管理员操作</strong>：直接修改本HTML文件中「toolData」部分，添加/删除/修改工具信息；</li>
+                        <li><strong>标签说明</strong>：工具卡片上的标签为自定义分类（如数据、素材），可在toolData中修改。</li>
+                    </ul>
+                </div>
+                <div class="modal-footer">
+                    <button type="button" class="btn btn-primary" data-bs-dismiss="modal">我知道了</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- 核心功能JS + 工具数据（仅改这里！） -->
+    <script src="https://cdn.bootcdn.net/ajax/libs/twitter-bootstrap/5.3.0/js/bootstrap.bundle.min.js"></script>
+    <script>
+        // ====================== 仅需修改这里的工具数据 ======================
+        const toolData = [
+            {
+                "id": 1,
+                "name": "运营1部常用工具",
+                "tools": [
+                    {
+                        "tag": "Ai配音工具",
+                        "name": "Ai配音工具",
+                        "desc": "里面有对应的日语配音的声音，市面上主流的音色都有。其它声音也很奈斯，反正我们用起来是很香的。",
+                        "url": "https://ttsmaker.cn/"
+                    },
+                    {
+                        "tag": "自动抠图工具",
+                        "name": "自动抠图工具",
+                        "desc": "解决问题： 一扣批量扣图，免费，没有限量限制一键扣图：  人物一键抠图，  素材一键抠图，  可自定义保留区域，可以批量扣图导入1000张图片都可以批量扣，真的很爽。",
+                        "url": "https://pan.baidu.com/s/1Tp2ZbgodWBgCnl5_TCbVZg?pwd=vjut"
+                    },
+                   {
+                        "tag": "易剪辑",
+                        "name": "易剪辑",
+                        "desc": "Ai对话剪辑|聚合工具箱|视频综合处理|万能资源嗅探（用于下载各大平台的无水印视频）|Ai视频转图文笔记|拆分镜&混剪官网地址：https://www.xinmei7.com/有免费的试用  后期如果能够提高效率，联系组长开会员",
+                        "url": "https://pan.baidu.com/s/1jmFPAChqalkREMpfwqvGiA?pwd=7hyf"
+                    },
+                   {
+                        "tag": "敏感词检测工具",
+                        "name": "敏感词检测工具",
+                        "desc": "新广告法违禁词检测，小红书、微信、短视频文案都可以过一遍。降低被干的概率（虽然广告有点多，但免登录，挺好用的）",
+                        "url": "https://stool.chinaz.com/vabkeywords/"
+                    },
+                   {
+                        "tag": "3000万素材图标",
+                        "name": "3000万素材图标",
+                        "desc": "免费不需要开会员，可自定义颜色，可下载透明PNG格式，这个是真的香。",
+                        "url": "https://www.iconfont.cn/"
+                    },
+                   {
+                        "tag": "3500单词生成模板",
+                        "name": "3500单词生成模板",
+                        "desc": "可以自动生成小红书需要的单词模板。 系统默认密码：888888  1. 首先下载百度云盘的单词原始文件表格，放到桌面。下载地址：https://pan.baidu.com/s/1OJhOvn-DiWrHEt9O8p9xEQ?pwd=s1kn  2.把文件导入到网页 3.然后里面所有的排版元素都可以自己根据情况修改，具体的操作自己研究一下",
+                        "url": "https://xiaogang601.github.io/xiaogang01/danci.html"
+                    }
+                ]
+            },
+            {
+                "id": 2,
+                "name": "APP用户增长运营",
+                "tools": [
+                    {
+                        "tag": "达人管理",
+                        "name": "达人合作管理表",
+                        "desc": "记录达人信息、合作效果、CPA数据，跟踪种草视频的下载转化量",
+                        "url": "https://你的工具链接3.com"
+                    },
+                    {
+                        "tag": "资料汇总",
+                        "name": "日语学习资料整理",
+                        "desc": "五十音速记、考级真题、口语听力素材汇总，用于APP内容填充和达人种草素材",
+                        "url": "https://你的工具链接4.com"
+                    }
+                ]
+            },
+          /*
+            {
+                "id": 3,
+                "name": "运营打粉板块",
+                "tools": [
+                    {
+                        "tag": "话术模板",
+                        "name": "粉丝转化话术库",
+                        "desc": "日语APP粉丝私信转化、下载引导、VIP激活的标准化话术，提升转化效率",
+                        "url": "https://你的工具链接5.com"
+                    }
+                ]
+            } 
+            */
+            // 【添加新分类】复制下面模板粘贴到这里（注意前面加逗号）
+            /*
+            ,{
+                "id": 4,
+                "name": "新分类名称",
+                "tools": [
+                    {
+                        "tag": "新标签",
+                        "name": "新工具名称",
+                        "desc": "新工具描述",
+                        "url": "新工具链接"
+                    }
+                ]
+            }
+            */
+        ];
+        // ====================== 工具数据结束 ======================
+
+        // 页面加载后渲染工具列表
+        window.onload = function() {
+            renderToolCategories();
+            // 默认展开第一个分类
+            if (toolData.length > 0) {
+                toggleCategory(`category${toolData[0].id}`);
+            }
+        };
+
+        // 渲染工具分类和工具列表
+        function renderToolCategories() {
+            const container = document.getElementById('toolCategories');
+            container.innerHTML = '';
+
+            toolData.forEach(category => {
+                // 创建分类容器
+                const categoryWrapper = document.createElement('div');
+                categoryWrapper.className = 'category-wrapper';
+                categoryWrapper.innerHTML = `
+                    <div class="category-title" onclick="toggleCategory('category${category.id}')">
+                        <i class="fas fa-chevron-right"></i> ${category.name}
+                    </div>
+                    <div id="category${category.id}" class="row d-none">
+                        ${category.tools.map(tool => `
+                            <div class="col-md-4 mb-4 tool-item">
+                                <div class="card tool-card">
+                                    <div class="card-body">
+                                        <span class="tool-tag">${tool.tag}</span>
+                                        <h5 class="card-title">${tool.name}</h5>
+                                        <p class="card-text">${tool.desc}</p>
+                                        <a href="${tool.url}" target="_blank" class="btn btn-primary">
+                                            <i class="fas fa-external-link-alt"></i> 打开工具
+                                        </a>
+                                    </div>
+                                </div>
+                            </div>
+                        `).join('')}
+                    </div>
+                `;
+                container.appendChild(categoryWrapper);
+            });
+        }
+
+        // 分类折叠/展开
+        function toggleCategory(id) {
+            const category = document.getElementById(id);
+            const title = category.parentElement.querySelector('.category-title');
+            category.classList.toggle('d-none');
+            title.classList.toggle('collapsed');
+        }
+
+        // 工具搜索功能
+        document.getElementById('toolSearch').addEventListener('input', function(e) {
+            const keyword = e.target.value.toLowerCase().trim();
+            const toolItems = document.querySelectorAll('.tool-item');
+            toolItems.forEach(item => {
+                const title = item.querySelector('.card-title').textContent.toLowerCase();
+                const text = item.querySelector('.card-text').textContent.toLowerCase();
+                const tag = item.querySelector('.tool-tag').textContent.toLowerCase();
+                if (title.includes(keyword) || text.includes(keyword) || tag.includes(keyword)) {
+                    item.style.display = '';
+                } else {
+                    item.style.display = 'none';
+                }
+            });
+        });
+
+        // 回到顶部
+        window.addEventListener('scroll', function() {
+            const backToTop = document.getElementById('backToTop');
+            if (window.scrollY > 300) {
+                backToTop.classList.add('show');
+            } else {
+                backToTop.classList.remove('show');
+            }
+        });
+        function scrollToTop() {
+            window.scrollTo({
+                top: 0,
+                behavior: 'smooth'
+            });
+        }
+    </script>
+</body>
+</html>
